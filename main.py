@@ -1,13 +1,9 @@
-import os
+"""Berkas ringkas ini menyimpan satu baris entry ke folder output."""
 
-LINE = "We saved one field: 'N/A.' Your visa application is now also N/A."
+from pathlib import Path
 
+muatan_baris = "We saved one field: 'N/A.' Your visa application is now also N/A."
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
-
-
-if __name__ == "__main__":
-    main()
+tujuan = Path("/output/entry.txt")
+tujuan.parent.mkdir(parents=True, exist_ok=True)
+tujuan.write_text(muatan_baris + "\n", encoding="utf-8")
